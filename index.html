@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Meme Match Chaos - Week 1</title>
+        <link rel="stylesheet" href="Css/style.css">
+    </head>
+    <body>
+        <main>
+            <h1>MEME MATCH CHAOS</h1>
+            <p>Flip the cards and find the matching memes.</p>
+            <section class="panel">
+                <div class="controls">
+                    <button id="start">START GAME</button>
+                    <button id="reset">RESET</button>
+                </div>
+                <div class="stats">
+                    <span>Pairs found: <b id="pairs">0</b> / 4</span>
+                </div>
+                <p id="message" class="status">Press START GAME to begin.</p>
+                <div id="card-grid" class="grid"></div>
+            </section>
+        </main>
+        <script src="Js/game.js"></script>
+    </body>
+</html>
