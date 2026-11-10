@@ -46,3 +46,50 @@ function renderCards() {
     grid.appendChild(button);
   });
 }
+
+function flipCard(button, index) {
+  if (locked || deck[index].matched || index === firstIndex) return;
+  button.textContent = deck[index].name;
+  button.style.fontSize = "15px";
+  if (firstIndex === null) {
+    firstIndex = index;
+    return;
+  }
+  secondIndex = index;
+  locked = true;
+  if (deck[firstIndex].id === deck[secondIndex].id) {
+    deck[firstIndex].matched = true;
+    deck[secondIndex].matched = true;
+    matchedPairs++;
+    pairsDisplay.textContent = matchedPairs;
+    message.textContent = "Match found!";
+    clearTurn();
+    if (matchedPairs === 4) message.textContent = "You found all four pairs!";
+  } else {
+    message.textContent = "Not a match. Try again.";
+    setTimeout(() => {
+      grid.children[firstIndex].textContent = "?";
+      grid.children[secondIndex].textContent = "?";
+      clearTurn();
+    }, 800);
+  }
+}
+
+function clearTurn() {
+  firstIndex = null;
+  secondIndex = null;
+  locked = false;
+}
+
+function startGame() {
+  deck = createDeck();
+  matchedPairs = 0;
+  clearTurn();
+  locked = false;
+  pairsDisplay.textContent = "0";
+  message.textContent = "Choose two cards to find a match.";
+  renderCards();
+  [...grid.children].forEach((button, index) => button.dataset.index = index);
+}
+
+
