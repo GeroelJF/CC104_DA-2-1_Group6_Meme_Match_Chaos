@@ -92,4 +92,11 @@ function startGame() {
   [...grid.children].forEach((button, index) => button.dataset.index = index);
 }
 
-
+document.getElementById("start").addEventListener("click", startGame);
+document.getElementById("reset").addEventListener("click", () => {
+  grid.innerHTML = "";
+  deck = [];
+  matchedPairs = 0;
+  pairsDisplay.textContent = "0";
+  message.textContent = "Press START GAME to begin.";
+});
