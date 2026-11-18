@@ -9,6 +9,7 @@ const memeCards = [
 
 const grid = document.getElementById("card-grid");
 const message = document.getElementById("message");
+const attemptsDisplay = document.getElementById("attempts");
 const pairsDisplay = document.getElementById("pairs");
 let deck = [];
 let firstIndex = null;
@@ -24,8 +25,8 @@ function shuffleArray(array) {
   return array;
 }
 
-function createDeck() {
-  const selected = memeCards.slice(0, 4);
+function createDeck(pairCount) {
+  const selected = shuffleArray([...memeCards]).slice(0, pairCount);
   const newDeck = [];
   selected.forEach(meme => {
     newDeck.push({ ...meme, matched: false });
@@ -37,20 +38,24 @@ function createDeck() {
 
 function renderCards() {
   grid.innerHTML = "";
+  grid.style.gridTemplateColumns = deck.length > 16 ? "repeat(5, minmax(65px, 1fr))" : "repeat(4, minmax(65px, 1fr))";
   deck.forEach((card, index) => {
     const button = document.createElement("button");
     button.className = "card";
     button.type = "button";
+    button.dataset.index = index;
     button.textContent = "?";
-    button.addEventListener("click", () => flipCard(button, index));
+    button.addEventListener("click", handleCardClick);
     grid.appendChild(button);
   });
 }
 
-function flipCard(button, index) {
+function handleCardClick(event) {
+  const button = event.target;
+  const index = parseInt(button.dataset.index);
   if (locked || deck[index].matched || index === firstIndex) return;
   button.textContent = deck[index].name;
-  button.style.fontSize = "15px";
+  button.style.fontSize = "14px";
   if (firstIndex === null) {
     firstIndex = index;
     return;
