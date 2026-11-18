@@ -50,10 +50,21 @@ function renderCards() {
   });
 }
 
+function startTimer() {
+  if (timer !== null) return;
+  timer = setInterval(() => {
+    seconds++;
+    const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const sec = String(seconds % 60).padStart(2, "0");
+    timerDisplay.textContent = `${min}:${sec}`;
+  }, 1000);
+}
+
 function handleCardClick(event) {
   const button = event.target;
-  const index = parseInt(button.dataset.index);
+  const index = Number(button.dataset.index);
   if (locked || deck[index].matched || index === firstIndex) return;
+  startTimer();
   button.textContent = deck[index].name;
   button.style.fontSize = "14px";
   if (firstIndex === null) {
@@ -61,22 +72,29 @@ function handleCardClick(event) {
     return;
   }
   secondIndex = index;
-  locked = true;
+  attempts++;
+  attemptsDisplay.textContent = attempts;
   if (deck[firstIndex].id === deck[secondIndex].id) {
     deck[firstIndex].matched = true;
     deck[secondIndex].matched = true;
+    grid.children[firstIndex].disabled = true;
+    grid.children[secondIndex].disabled = true;
     matchedPairs++;
     pairsDisplay.textContent = matchedPairs;
     message.textContent = "Match found!";
     clearTurn();
-    if (matchedPairs === 4) message.textContent = "You found all four pairs!";
+    if (matchedPairs === deck.length / 2) {
+      clearInterval(timer); timer = null;
+      message.textContent = `You won in ${attempts} attempts!`;
+    }
   } else {
+    locked = true;
     message.textContent = "Not a match. Try again.";
     setTimeout(() => {
       grid.children[firstIndex].textContent = "?";
       grid.children[secondIndex].textContent = "?";
       clearTurn();
-    }, 800);
+    }, 900);
   }
 }
 
