@@ -105,21 +105,15 @@ function clearTurn() {
 }
 
 function startGame() {
-  deck = createDeck();
-  matchedPairs = 0;
-  clearTurn();
-  locked = false;
-  pairsDisplay.textContent = "0";
-  message.textContent = "Choose two cards to find a match.";
+  clearInterval(timer); timer = null;
+  const pairCount = Number(document.getElementById("difficulty").value);
+  deck = createDeck(pairCount);
+  attempts = 0; matchedPairs = 0; seconds = 0; clearTurn();
+  attemptsDisplay.textContent = "0"; pairsDisplay.textContent = "0"; timerDisplay.textContent = "00:00";
+  message.textContent = "Find all matching pairs.";
   renderCards();
-  [...grid.children].forEach((button, index) => button.dataset.index = index);
+
 }
 
 document.getElementById("start").addEventListener("click", startGame);
-document.getElementById("reset").addEventListener("click", () => {
-  grid.innerHTML = "";
-  deck = [];
-  matchedPairs = 0;
-  pairsDisplay.textContent = "0";
-  message.textContent = "Press START GAME to begin.";
-});
+document.getElementById("reset").addEventListener("click", startGame);
