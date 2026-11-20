@@ -116,4 +116,4 @@ function startGame() {
 }
 
 document.getElementById("start").addEventListener("click", startGame);
-document.getElementById("reset").addEventListener("click", startGame);
+document.getElementById("restart").addEventListener("click", startGame);
