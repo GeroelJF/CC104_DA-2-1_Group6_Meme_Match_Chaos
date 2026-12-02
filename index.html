@@ -2,33 +2,49 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#101914">
+        <meta name="description" content="Play Meme Match Chaos, a fun memory card matching game.">
         <title>Meme Match Chaos</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="Css/style.css">
+        <script src="Js/game.js"></script>
     </head>
     <body>
         <main>
+            <header class="hero">
+            <span class="eyebrow">THE MEMORY GAME</span>
             <h1>MEME MATCH CHAOS</h1>
-            <p>Flip the cards and find the matching memes.</p>
-            <section class="panel">
+            <p>Flip the cards, find the matching memes, and beat your best time.</p>
+        </header>
+
+            <section class="panel" aria-label="Meme matching game">
                 <div class="controls">
-                    <label>Difficulty: <select id="difficulty">
-                    <option value="4">Easy</option>
-                    <option value="6" selected>Medium</option>
-                    <option value="8">Hard</option>
-                    <option value="10">Expert</option>
-                </select></label>
-                <button id="start">START / DEAL</button>
-                <button id="restart">RESTART</button>
+                    <label class="difficulty-control" for="difficulty">
+                        Difficulty:
+                    </label>
+                    <select id="difficulty">
+                        <option value="4">Easy · 4 pairs</option>
+                        <option value="6" selected>Medium · 6 pairs</option>
+                        <option value="8">Hard · up to 6 pairs</option>
+                        <option value="10">Expert · up to 6 pairs</option>
+                    </select>
+                </label>
+                <button class="action-button" id="start">START / DEAL</button>
+                <button class="action-button secondary" id="restart">RESTART</button>
             </div>
-            <div class="stats">
-                    <span>Attempts: <b id="attempts">0</b></span>
-                    <span>Pairs: <b id="pairs">0</b></span>
-                    <span>Time: <b id="timer">00:00</b></span>
+            
+            <div class="stats" aria-label="Game statistics">
+                    <div class="stat"><span>Attempts: <b id="attempts">0</b></span></div>
+                    <div class="stat"><span>Pairs: <b id="pairs">0</b></span></div>
+                    <div class="stat"><span>Time: <b id="timer">00:00</b></span></div>
                 </div>
+               
                 <p id="message" class="status">Choose a difficulty and start the game.</p>
-                <div id="card-grid" class="grid"></div>
+                <div id="card-grid" class="grid" aria-label="Memory cards"></div>
             </section>
         </main>
-        <script src="Js/game.js"></script>
+        
     </body>
 </html>
