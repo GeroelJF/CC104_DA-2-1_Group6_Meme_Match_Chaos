@@ -49,9 +49,22 @@ function renderCards() {
     button.className = "card";
     button.type = "button";
     button.dataset.index = index;
-    button.textContent = "?";
+    
+    const image = document.createElement("img");
+    image.src = card.image;
+    image.alt = card.name;
+    image.className = "card-image";
+    
+    const back = document.createElement("span");
+    back.className = "card-back";
+    back.textContent = "?";
+
+    button.appendChild(back);
+    button.appendChild(image);
+
     button.setAttribute("aria-label", `Hidden card ${index + 1}`);
     button.addEventListener("click", handleCardClick);
+
     grid.appendChild(button);
   });
 }
@@ -73,7 +86,6 @@ function handleCardClick(event) {
   if (locked || deck[index].matched || index === firstIndex) return;
   
   startTimer();
-  button.textContent = deck[index].name;
   button.classList.add("flipped");
   button.setAttribute("aria-label", deck[index].name);
   
@@ -106,8 +118,6 @@ function handleCardClick(event) {
     
     mismatchTimeout = setTimeout(() => {
       if (firstIndex !== null && secondIndex !== null) {
-        grid.children[firstIndex].textContent = "?";
-        grid.children[secondIndex].textContent = "?";
         grid.children[firstIndex].classList.remove("flipped");
         grid.children[secondIndex].classList.remove("flipped");
         grid.children[firstIndex].setAttribute("aria-label", `Hidden card ${firstIndex + 1}`);
@@ -128,7 +138,7 @@ function clearTurn() {
 function startGame() {
   clearInterval(timer); 
   timer = null;
-  ClearTimeout(mismatchTimeout);
+  clearTimeout(mismatchTimeout);
   mismatchTimeout = null;
   
   const pairCount = Number(document.getElementById("difficulty").value);
