@@ -4,8 +4,18 @@ const memeCards = [
   { id: "crying", name: "Crying Cat", image: "Assets/Images/crying-cat.jpg" },
   { id: "happy", name: "Happy Dog", image: "Assets/Images/happy-dog.jpg" },
   { id: "troll", name: "Trollface", image: "Assets/Images/trollface.jpg" },
-  { id: "sleepy", name: "Sleepy Cat", image: "Assets/Images/sleepy-cat.jpg" }
 ];
+
+const cardFlipSound = new Audio("Assets/Sounds/card-flip.mp3");
+const matchSound = new Audio("Assets/Sounds/match.mp3");
+const memeBackgroundSound = new Audio("Assets/Sounds/meme-background.mp3");
+
+cardFlipSound.volume = 0.3;
+matchSound.volume = 0.3;
+memeBackgroundSound.volume = 0.3;
+
+memeBackgroundSound.loop = true;
+memeBackgroundSound.volume = 0.15;
 
 const grid = document.getElementById("card-grid");
 const message = document.getElementById("message");
@@ -19,11 +29,16 @@ let firstIndex = null;
 let secondIndex = null;
 let matchedPairs = 0;
 let locked = false;
+let attempts = 0;
+let seconds = 0;
+let timer = null;
+let mismatchTimeout = null;
 
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const randomIndex = Math.floor(Math.random() * (i + 1));
     [array[i], array[randomIndex]] = [array[randomIndex], array[i]];
+  
   }
   return array;
 }
@@ -80,10 +95,13 @@ function startTimer() {
 }
 
 function handleCardClick(event) {
-  const button = event.target;
+  const button = event.currentTarget;
   const index = Number(button.dataset.index);
   
   if (locked || deck[index].matched || index === firstIndex) return;
+  
+  cardFlipSound.currentTime = 0;
+  cardFlipSound.play().catch(() => {});
   
   startTimer();
   button.classList.add("flipped");
@@ -106,10 +124,15 @@ function handleCardClick(event) {
     pairsDisplay.textContent = matchedPairs;
     message.textContent = "Match found!";
     clearTurn();
-    
+
+    matchSound.currentTime = 0;
+    matchSound.play().catch(() => {});
+
     if (matchedPairs === deck.length / 2) {
       clearInterval(timer); 
       timer = null;
+      memeBackgroundSound.pause();
+      memeBackgroundSound.currentTime = 0;
       message.textContent = `You won in ${attempts} attempts!`;
     }
   } else {
@@ -136,6 +159,9 @@ function clearTurn() {
 }
 
 function startGame() {
+ 
+  memeBackgroundSound.play().catch(() => {});
+  
   clearInterval(timer); 
   timer = null;
   clearTimeout(mismatchTimeout);
@@ -155,6 +181,18 @@ function startGame() {
   renderCards();
 
 }
+
+const musicToggle = document.getElementById("musicToggle");
+
+musicToggle.addEventListener("click", () => {
+    if (memeBackgroundSound.paused) {
+        memeBackgroundSound.play().catch(() => {})  ;
+        musicToggle.textContent = "MUTE MUSIC";
+    } else {
+        memeBackgroundSound.pause();
+        musicToggle.textContent = "PLAY MUSIC";
+    }
+});
 
 document.getElementById("start").addEventListener("click", startGame);
 document.getElementById("restart").addEventListener("click", startGame);
