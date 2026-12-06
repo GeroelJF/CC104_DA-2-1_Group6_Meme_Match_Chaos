@@ -4,6 +4,10 @@ const memeCards = [
   { id: "crying", name: "Crying Cat", image: "Assets/Images/crying-cat.jpg" },
   { id: "happy", name: "Happy Dog", image: "Assets/Images/happy-dog.jpg" },
   { id: "troll", name: "Trollface", image: "Assets/Images/trollface.jpg" },
+  { id: "rage", name: "Rage face", image: "Assets/Images/rage-face.jpg" },
+  { id: "Side-Eye", name: "Side Eye Cat", image: "Assets/Images/side-eye-cat.jpg" },
+  { id: "Sleepy", name: "Sleepy Cat", image: "Assets/Images/sleepy-cat.jpg" },
+  { id: "Laughing", name: "Laughing Cat", image: "Assets/Images/laughing-cat.jpg" },
 ];
 
 const cardFlipSound = new Audio("Assets/Sounds/card-flip.mp3");

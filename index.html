@@ -9,7 +9,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="Css/style.css">
-        <script src="Js/game.js"></script>
+        <script src="Js/game.js" defer></script>
     </head>
     <body>
         <main>
@@ -23,16 +23,17 @@
                 <div class="controls">
                     <label class="difficulty-control" for="difficulty">
                         Difficulty:
-                    </label>
+
                     <select id="difficulty">
                         <option value="4">Easy · 4 pairs</option>
                         <option value="6" selected>Medium · 6 pairs</option>
-                        <option value="8">Hard · up to 6 pairs</option>
-                        <option value="10">Expert · up to 6 pairs</option>
+                        <option value="8">Hard · up to 8 pairs</option>
+                        <option value="10">Expert · up to 10 pairs</option>
                     </select>
                 </label>
                 <button class="action-button" id="start">START / DEAL</button>
                 <button class="action-button secondary" id="restart">RESTART</button>
+                <button class="action-button secondary" id="musicToggle">MUTE MUSIC</button>
             </div>
             
             <div class="stats" aria-label="Game statistics">
