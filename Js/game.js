@@ -7,7 +7,7 @@ const memeCards = [
   { id: "rage", name: "Rage face", image: "Assets/Images/rage-face.jpg" },
   { id: "Side-Eye", name: "Side Eye Cat", image: "Assets/Images/side-eye-cat.jpg" },
   { id: "Sleepy", name: "Sleepy Cat", image: "Assets/Images/sleepy-cat.jpg" },
-  { id: "Laughing", name: "Laughing Cat", image: "Assets/Images/laughing-cat.jpg" },
+  { id: "Laughing", name: "Laughing Guy", image: "Assets/Images/laughing-guy.jpg" },
 ];
 
 const cardFlipSound = new Audio("Assets/Sounds/card-flip.mp3");
